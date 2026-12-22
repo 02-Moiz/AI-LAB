@@ -1,0 +1,39 @@
+=================================================================
+FIND-S ALGORITHM
+=================================================================
+Attributes: ['Sky', 'AirTemp', 'Humidity', 'Wind', 'Water', 'Forecast']
+
+POSITIVE examples:
+   ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+   ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+   ['Cloudy', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+   ['Sunny', 'Warm', 'High', 'Weak', 'Warm', 'Change']
+NEGATIVE examples:
+   ['Rainy', 'Cold', 'High', 'Strong', 'Cold', 'Change']
+   ['Sunny', 'Cold', 'High', 'Strong', 'Cold', 'Change']
+
+--- Running Find-S ---
+  Step 0 - initial (most specific) h = ['0', '0', '0', '0', '0', '0']
+  Step 1 - after example ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+            h = ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+  Step 2 - after example ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+            h = ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+  Step 3 - after example ['Cloudy', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+            h = ['?', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+  Step 4 - after example ['Sunny', 'Warm', 'High', 'Weak', 'Warm', 'Change']
+            h = ['?', 'Warm', 'High', '?', 'Warm', '?']
+
+--- Final most specific hypothesis ---
+   Sky=?  AirTemp=Warm  Humidity=High  Wind=?  Water=Warm  Forecast=?
+
+--- Testing the learned hypothesis ---
+  Positive ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same'] -> classified positive: True
+  Positive ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same'] -> classified positive: True
+  Positive ['Cloudy', 'Warm', 'High', 'Strong', 'Warm', 'Same'] -> classified positive: True
+  Positive ['Sunny', 'Warm', 'High', 'Weak', 'Warm', 'Change'] -> classified positive: True
+  Negative ['Rainy', 'Cold', 'High', 'Strong', 'Cold', 'Change'] -> classified positive: False (correct)
+  Negative ['Sunny', 'Cold', 'High', 'Strong', 'Cold', 'Change'] -> classified positive: False (correct)
+
+  Unseen examples:
+    ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same'] -> True
+    ['Rainy', 'Cold', 'Normal', 'Weak', 'Cold', 'Change'] -> False

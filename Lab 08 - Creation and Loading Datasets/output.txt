@@ -1,0 +1,128 @@
+============================================================
+1. SYNTHETIC DATASET
+============================================================
+  Shape: (50, 4)
+ age  income  score      city
+  56 35682.0   69.6    Lahore
+  46 45091.0   13.9    Lahore
+  32 44639.0   60.4 Islamabad
+  25 68291.0   54.0 Islamabad
+  38 53876.0   20.3 Islamabad
+
+============================================================
+2-3. CSV DATASET
+============================================================
+  Created: students.csv
+
+  head():
+Student  Marks Grade
+    Ali     85     A
+   Sara     90     A
+  Hamza     78     B
+ Ayesha     92    A+
+  Bilal     70     C
+
+  info():
+<class 'pandas.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype
+---  ------   --------------  -----
+ 0   Student  5 non-null      str  
+ 1   Marks    5 non-null      int64
+ 2   Grade    5 non-null      str  
+dtypes: int64(1), str(2)
+memory usage: 252.0 bytes
+
+  describe():
+           Marks
+count   5.000000
+mean   83.000000
+std     9.055385
+min    70.000000
+25%    78.000000
+50%    85.000000
+75%    90.000000
+max    92.000000
+
+============================================================
+4-5. JSON DATASET
+============================================================
+  Created: employees.json
+
+  Loaded structure:
+  name    dept  salary
+   Ali      AI  120000
+  Sara      HR   95000
+ Hamza      AI  135000
+Ayesha Finance  105000
+
+  Department counts:
+dept
+AI         2
+HR         1
+Finance    1
+
+============================================================
+6. BUILT-IN DATASET (scikit-learn)
+============================================================
+  Iris dataset shape: (150, 5)
+  Features: ['sepal length (cm)', 'sepal width (cm)', 'petal length (cm)', 'petal width (cm)']
+  Target names: [np.str_('setosa'), np.str_('versicolor'), np.str_('virginica')]
+ sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm) species
+               5.1               3.5                1.4               0.2  setosa
+               4.9               3.0                1.4               0.2  setosa
+               4.7               3.2                1.3               0.2  setosa
+               4.6               3.1                1.5               0.2  setosa
+               5.0               3.6                1.4               0.2  setosa
+
+============================================================
+7-8. SQL DATASET (SQLite)
+============================================================
+  Loaded from SQL:
+ id                    name  credits  marks
+  1 Artificial Intelligence        3   88.5
+  2        Machine Learning        4   91.0
+  3         Data Structures        3   79.5
+  4         Computer Vision        2   85.0
+
+  Query: marks > 85
+                   name  marks
+       Machine Learning   91.0
+Artificial Intelligence   88.5
+  Connection closed.
+
+============================================================
+9. IMAGE DATASET LOADING
+============================================================
+  Created & loaded: sample_image.png
+  Size    : (64, 64)
+  Mode    : RGB
+  Format  : PNG
+  Pixels  : 4096
+  (For OpenCV: pip install opencv-python -> cv2.imread())
+
+============================================================
+10-11. TIME SERIES DATASET
+============================================================
+  Created: time_series.csv
+
+  Shape: (90, 2) | Range: 2026-01-01 -> 2026-03-31
+
+  First 5 rows:
+            temperature  visitors
+date                             
+2026-01-01        25.39       151
+2026-01-02        26.31       150
+2026-01-03        23.42       161
+2026-01-04        23.43       148
+2026-01-05        26.33       164
+
+  Monthly mean temperature:
+date
+2026-01-31    27.16
+2026-02-28    30.63
+2026-03-31    32.77
+Freq: ME
+
+All 11 steps completed OK  (files: students.csv, employees.json, lab8.db, sample_image.png, time_series.csv)

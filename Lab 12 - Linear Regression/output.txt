@@ -1,0 +1,20 @@
+============================================================
+SIMPLE LINEAR REGRESSION
+============================================================
+  X (hours studied) : [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]
+  y (exam score)    : [45.0, 52.0, 58.0, 63.0, 68.0, 72.0, 77.0, 81.0, 86.0, 92.0]
+
+  Correlation r = 0.9978 -> strong positive linear trend
+
+  Regression line: y = 41.7857 + 5.0476 * x
+  Interpretation : each extra study hour adds ~5.05 marks
+
+  Test predictions:
+    x=9  actual=86  predicted=87.21  error=-1.21
+    x=10  actual=92  predicted=92.26  error=-0.26
+
+  R^2  = 0.9954  (model explains 99.5% of variance)
+  RMSE = 0.9720
+  Residuals = [-1.83, 0.12, 1.07, 1.02, 0.98, -0.07, -0.12, -1.17, -1.21, -0.26]
+
+  Saved plots: scatter_plot.png, regression_line.png, residuals.png

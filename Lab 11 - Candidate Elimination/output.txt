@@ -1,0 +1,49 @@
+======================================================================
+CANDIDATE ELIMINATION ALGORITHM
+======================================================================
+Attributes: ['Sky', 'AirTemp', 'Humidity', 'Wind', 'Water', 'Forecast']
+
+  Initial  S = ['0', '0', '0', '0', '0', '0']
+           G = [['?', '?', '?', '?', '?', '?']]
+
+  Step 1: example=['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']  label=POSITIVE
+           -> S = ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+              G = [['?', '?', '?', '?', '?', '?']]
+
+  Step 2: example=['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']  label=POSITIVE
+           -> S = ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+              G = [['?', '?', '?', '?', '?', '?']]
+
+  Step 3: example=['Cloudy', 'Warm', 'High', 'Strong', 'Warm', 'Same']  label=POSITIVE
+           -> S = ['?', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+              G = [['?', '?', '?', '?', '?', '?']]
+
+  Step 4: example=['Sunny', 'Warm', 'High', 'Weak', 'Warm', 'Change']  label=POSITIVE
+           -> S = ['?', 'Warm', 'High', '?', 'Warm', '?']
+              G = [['?', '?', '?', '?', '?', '?']]
+
+  Step 5: example=['Rainy', 'Cold', 'High', 'Strong', 'Cold', 'Change']  label=NEGATIVE
+           -> S = ['?', 'Warm', 'High', '?', 'Warm', '?']
+              G = [['?', 'Warm', '?', '?', '?', '?'], ['?', '?', '?', '?', 'Warm', '?']]
+
+  Step 6: example=['Sunny', 'Cold', 'High', 'Strong', 'Cold', 'Change']  label=NEGATIVE
+           -> S = ['?', 'Warm', 'High', '?', 'Warm', '?']
+              G = [['?', 'Warm', '?', '?', '?', '?'], ['?', '?', '?', '?', 'Warm', '?']]
+
+======================================================================
+FINAL VERSION SPACE  (S <= h <= G for every h)
+======================================================================
+  Specific boundary  S = ['?', 'Warm', 'High', '?', 'Warm', '?']
+  General boundary   G = [['?', 'Warm', '?', '?', '?', '?'], ['?', '?', '?', '?', 'Warm', '?']]
+  Number of hypotheses in G: 2
+
+  Interpretation:
+    Sky=? AND AirTemp=Warm AND Humidity=High AND Wind=? AND Water=Warm AND Forecast=?   <- most specific
+    AirTemp=Warm   <- most general
+    Water=Warm   <- most general
+
+--- Testing new examples against S and G ---
+  ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same']
+     covered by S: True | covered by some G: True | true label: +
+  ['Rainy', 'Cold', 'High', 'Strong', 'Cold', 'Change']
+     covered by S: False | covered by some G: False | true label: -

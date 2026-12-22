@@ -1,0 +1,53 @@
+============================================================
+STATISTICAL MEASURES USING DATASETS
+============================================================
+
+--- Dataset 1 (exam marks of 10 students) ---
+  Dataset            : [12, 15, 18, 20, 21, 21, 24, 25, 28, 30]
+  Count              : 10
+  Mean               : 21.4000
+  Median             : 21.0000
+  Mode               : 21
+  Variance           : 28.0400
+  Standard Deviation : 5.2953
+
+--- Dataset 2 (even count) ---
+  Dataset            : [2, 4, 4, 6, 8, 10]
+  Count              : 6
+  Mean               : 5.6667
+  Median             : 5.0000
+  Mode               : 4
+  Variance           : 7.2222
+  Standard Deviation : 2.6874
+
+--- Dataset 3 (multimodal) ---
+  Dataset            : [1, 2, 2, 3, 3, 4]
+  Count              : 6
+  Mean               : 2.5000
+  Median             : 2.5000
+  Mode               : 2
+  Variance           : 0.9167
+  Standard Deviation : 0.9574
+
+--- Dataset 4 (identical values) ---
+  Dataset            : [7, 7, 7, 7]
+  Count              : 4
+  Mean               : 7.0000
+  Median             : 7.0000
+  Mode               : 7
+  Variance           : 0.0000
+  Standard Deviation : 0.0000
+
+============================================================
+INPUT VALIDATION TESTS
+============================================================
+  empty list: rejected -> ValueError: Dataset must not be empty.
+  non-numeric value: rejected -> TypeError: Dataset must contain only numeric values.
+  wrong type: rejected -> TypeError: Dataset must be a list or tuple.
+
+============================================================
+CROSS-CHECK
+============================================================
+  statistics.mean vs np.mean : 21.4000 vs 21.4000
+  statistics.stdev vs np.std : 5.5817 vs 5.2953
+  (sample std dev uses n-1, population std dev uses n - expected difference)
